@@ -1,0 +1,827 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080008">
+
+<title>A Little Love for Nezzy 💗</title>
+
+<style>
+
+/* ===== GLOBAL ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #fff0f6;
+    color: #873c60;
+    text-align: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: hidden;
+}
+
+/* ===== NEON INTRO ===== */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #030008;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+    transition: opacity 1s ease;
+}
+
+.neon-heart {
+    font-size: clamp(85px, 24vw, 125px);
+    color: #ff1493;
+
+    text-shadow:
+        0 0 10px #ff1493,
+        0 0 25px #ff1493,
+        0 0 50px #ff1493,
+        0 0 90px #ff1493;
+
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+#intro h2 {
+    color: white;
+    margin-top: 25px;
+    letter-spacing: 3px;
+    font-size: clamp(19px, 5vw, 26px);
+    text-shadow: 0 0 15px #ff1493;
+}
+
+#intro p {
+    color: #ff9acb;
+    margin-top: 20px;
+    font-size: 14px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: .3;
+    }
+}
+
+/* ===== MAIN WEBSITE ===== */
+
+#main {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 40px 16px 25px;
+
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: clamp(27px, 7vw, 42px);
+    color: #e74789;
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 15px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* ===== PORTRAIT ===== */
+
+.portrait {
+    display: block;
+
+    width: min(82vw, 330px);
+    max-height: 45svh;
+    height: auto;
+
+    object-fit: contain;
+
+    margin: 0 auto;
+
+    border-radius: 20px;
+    border: 5px solid white;
+
+    box-shadow: 0 10px 35px #ed80aa55;
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* ===== LOVE MESSAGES ===== */
+
+.message {
+    width: 100%;
+    max-width: 450px;
+
+    margin: 25px auto;
+    padding: 0 5px;
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.message p {
+    margin: 12px 0;
+}
+
+/* ===== LOVE METER ===== */
+
+.meter-container {
+    width: 100%;
+    max-width: 360px;
+
+    margin: 30px auto 22px;
+    padding: 0 5px;
+}
+
+.meter-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 10px;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    color: #e74789;
+}
+
+#percentage {
+    font-size: 17px;
+}
+
+.meter {
+    width: 100%;
+    height: 19px;
+
+    padding: 3px;
+
+    background: #ffd4e4;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    width: 0%;
+    height: 100%;
+
+    border-radius: 30px;
+
+    background: linear-gradient(
+        90deg,
+        #ff8eb8,
+        #ed287a
+    );
+
+    box-shadow: 0 0 15px #ff4b91;
+
+    transition: width .8s ease;
+}
+
+/* ===== BUTTONS ===== */
+
+button {
+    border: none;
+    outline: none;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: min(100%, 330px);
+    min-height: 52px;
+
+    padding: 14px 18px;
+
+    border-radius: 35px;
+
+    background: linear-gradient(
+        135deg,
+        #ff72a8,
+        #e74789
+    );
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px #e7478955;
+
+    transition: transform .3s ease;
+    touch-action: manipulation;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+/* ===== FLOATING BACKGROUND HEARTS ===== */
+
+.floating-heart {
+    position: fixed;
+    bottom: -40px;
+
+    pointer-events: none;
+    z-index: 2;
+
+    animation: rise 6s linear forwards;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== HEART SHOWER ===== */
+
+.shower-heart {
+    position: fixed;
+    top: -50px;
+
+    z-index: 200;
+    pointer-events: none;
+
+    animation: shower 3s linear forwards;
+}
+
+@keyframes shower {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== POPUP ===== */
+
+.popup {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 500;
+
+    background: #190817bb;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 18px;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+
+.popup-card {
+    width: 100%;
+    max-width: 380px;
+
+    padding: 30px 22px;
+
+    background: linear-gradient(
+        145deg,
+        #fffafd,
+        #ffe3ee
+    );
+
+    border-radius: 25px;
+
+    box-shadow: 0 20px 70px #ff6f9f55;
+
+    animation: pop .4s ease;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.popup-heart {
+    font-size: 40px;
+    animation: heartbeat 1s infinite;
+}
+
+.popup-card h2 {
+    color: #e74789;
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.popup-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    margin: 40px auto 15px;
+    padding-bottom: env(safe-area-inset-bottom);
+
+    font-size: 12px;
+    color: #b86a89;
+}
+
+/* ===== SMALL PHONES ===== */
+
+@media screen and (max-width: 380px) {
+
+    #main {
+        padding: 28px 12px 20px;
+    }
+
+    .portrait {
+        width: min(80vw, 290px);
+        max-height: 40svh;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+    .popup-card {
+        padding: 25px 16px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+}
+
+/* ===== TABLETS AND DESKTOP ===== */
+
+@media screen and (min-width: 600px) {
+
+    #main {
+        padding-top: 55px;
+    }
+
+    .portrait {
+        width: 330px;
+        max-height: 500px;
+    }
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .portrait,
+    .neon-heart,
+    .popup-heart {
+        animation: none;
+    }
+
+    .meter-fill {
+        transition: none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== NEON INTRO SCREEN ===== -->
+
+<div id="intro">
+
+    <div class="neon-heart">♡</div>
+
+    <h2>A LITTLE SURPRISE</h2>
+
+    <p>Made with love for Nezzy 💗</p>
+
+    <p>Tap anywhere to enter</p>
+
+</div>
+
+
+<!-- ===== MAIN WEBSITE ===== -->
+
+<div id="main">
+
+    <h1>Hey Nezzy! 💗</h1>
+
+    <p class="subtitle">
+        Someone has a little message for you...
+    </p>
+
+
+    <!-- YOUR IMAGE -->
+
+    <img
+        src="image/portrait.png"
+        alt="A special portrait for Nezzy"
+        class="portrait"
+    >
+
+
+    <!-- PERSONAL MESSAGES -->
+
+    <div class="message">
+
+        <p>
+            Hey Nezzy, you are so cute. 🥺💗
+        </p>
+
+        <p>
+            You have such lovely eyes.
+            They are impossible not to notice. ✨
+        </p>
+
+        <p>
+            Never forget how special you are.
+        </p>
+
+        <p>
+            Vitruvian will always like you. ♡
+        </p>
+
+    </div>
+
+
+    <!-- LOVE METER -->
+
+    <div class="meter-container">
+
+        <div class="meter-heading">
+
+            <span>♡ LOVE METER ♡</span>
+
+            <span id="percentage">0%</span>
+
+        </div>
+
+        <div class="meter">
+
+            <div
+                class="meter-fill"
+                id="fill"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOVE BUTTON -->
+
+    <button id="chargeBtn" onclick="chargeLove()">
+
+        Charge the Love Meter 💗
+
+    </button>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        Made with ♡ by Vitruvian
+    </footer>
+
+</div>
+
+
+<!-- ===== LOVE POPUP ===== -->
+
+<div class="popup" id="popup">
+
+    <div class="popup-card">
+
+        <div class="popup-heart">
+            💗💕💖
+        </div>
+
+        <h2 id="popupTitle">
+            A Little More Love!
+        </h2>
+
+        <p id="popupMessage">
+            Sending a shower of hearts your way.
+        </p>
+
+        <button onclick="closePopup()">
+            Aww, okay ♡
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ===== JAVASCRIPT ===== -->
+
+<script>
+
+/* INTRO SCREEN */
+
+const intro = document.getElementById("intro");
+
+const main = document.getElementById("main");
+
+let entered = false;
+
+function enterSite() {
+
+    if (entered) return;
+
+    entered = true;
+
+    intro.style.opacity = "0";
+
+    setTimeout(() => {
+
+        intro.style.display = "none";
+
+        main.style.display = "block";
+
+    }, 1000);
+
+}
+
+intro.addEventListener("click", enterSite);
+
+setTimeout(enterSite, 7000);
+
+
+/* LOVE METER */
+
+let love = 0;
+
+const messages = {
+
+    20: "A little spark! Nezzy, you are so cute. 🥺💗",
+
+    40: "Your lovely eyes deserve their own galaxy. ✨",
+
+    60: "Sending you a whole sky full of hearts. 💕",
+
+    80: "Vitruvian likes you more than words can say. ♡",
+
+    100: "LOVE METER FULL! A thousand hearts for you! 💖"
+
+};
+
+
+function chargeLove() {
+
+    if (love >= 100) {
+
+        heartShower();
+
+        showPopup(
+            "LOVE OVERFLOW! 💖",
+            "Already 100% full, but there is always more love for you!"
+        );
+
+        return;
+
+    }
+
+    love += 20;
+
+    document.getElementById("fill").style.width =
+        love + "%";
+
+    document.getElementById("percentage").textContent =
+        love + "%";
+
+
+    heartShower();
+
+    showPopup(
+        love + "% LOVE! 💗",
+        messages[love]
+    );
+
+
+    if (love === 100) {
+
+        document.getElementById("chargeBtn").textContent =
+            "Overflow with more love 💞";
+
+    }
+
+}
+
+
+/* HEART SHOWER */
+
+function heartShower() {
+
+    const hearts = [
+        "💗",
+        "💖",
+        "💕",
+        "💘",
+        "💞",
+        "♥",
+        "♡"
+    ];
+
+    for (let i = 0; i < 90; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "shower-heart";
+
+        heart.textContent =
+            hearts[Math.floor(Math.random() * hearts.length)];
+
+        heart.style.left =
+            Math.random() * 100 + "vw";
+
+        heart.style.fontSize =
+            (15 + Math.random() * 30) + "px";
+
+        heart.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        heart.style.animationDelay =
+            Math.random() + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        }, 5500);
+
+    }
+
+}
+
+
+/* POPUP */
+
+function showPopup(title, message) {
+
+    document.getElementById("popupTitle").textContent =
+        title;
+
+    document.getElementById("popupMessage").textContent =
+        message;
+
+    document.getElementById("popup").style.display =
+        "flex";
+
+}
+
+
+function closePopup() {
+
+    document.getElementById("popup").style.display =
+        "none";
+
+}
+
+
+/* CLOSE POPUP BY CLICKING OUTSIDE */
+
+document.getElementById("popup").addEventListener(
+    "click",
+    function(event) {
+
+        if (event.target === this) {
+
+            closePopup();
+
+        }
+
+    }
+);
+
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closePopup();
+
+    }
+
+});
+
+
+/* BACKGROUND FLOATING HEARTS */
+
+setInterval(() => {
+
+    if (main.style.display !== "block") return;
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    const hearts = [
+        "♡",
+        "💗",
+        "💕",
+        "♥"
+    ];
+
+    heart.textContent =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, 8500);
+
+}, 700);
+
+</script>
+
+</body>
+</html>
